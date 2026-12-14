@@ -1,0 +1,451 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OTP Registration &amp; Family Link — VibeLedger</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="63e3a373f7daf61c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'income': '#0F6B43',
+        'on-income': '#FFFFFF',
+        'income-container': '#D3F4E2',
+        'on-income-container': '#094329',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE8C2',
+        'on-warning-container': '#5C3500',
+        'light-primary': '#0E1A38',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DAE2FF',
+        'light-on-primary-container': '#0E1A38',
+        'light-secondary': '#4C6079',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE1FF',
+        'light-on-secondary-container': '#1D3249',
+        'light-tertiary': '#653D27',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCB',
+        'light-on-tertiary-container': '#311303',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F2FBFD',
+        'light-on-background': '#151D1F',
+        'light-surface': '#F2FBFD',
+        'light-surface-dim': '#D3DCDE',
+        'light-surface-bright': '#F2FBFD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#ECF5F7',
+        'light-surface-container': '#E7EFF1',
+        'light-surface-container-high': '#E1EAEC',
+        'light-surface-container-highest': '#DBE4E6',
+        'light-on-surface': '#151D1F',
+        'light-surface-variant': '#E2E2EB',
+        'light-on-surface-variant': '#45464E',
+        'light-outline': '#76777E',
+        'light-outline-variant': '#C6C6CE',
+        'light-inverse-surface': '#293234',
+        'light-inverse-on-surface': '#E9F2F4',
+        'light-inverse-primary': '#BAC6EC',
+        'dark-primary': '#BAC6EC',
+        'dark-on-primary': '#242F4E',
+        'dark-primary-container': '#051230',
+        'dark-on-primary-container': '#DAE2FF',
+        'dark-secondary': '#B3C8E5',
+        'dark-on-secondary': '#1D3249',
+        'dark-secondary-container': '#364B63',
+        'dark-on-secondary-container': '#D1E4FF',
+        'dark-tertiary': '#F4BA9D',
+        'dark-on-tertiary': '#4B2713',
+        'dark-tertiary-container': '#311303',
+        'dark-on-tertiary-container': '#FFDBCB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0C1516',
+        'dark-on-background': '#DBE4E6',
+        'dark-surface': '#0C1516',
+        'dark-surface-dim': '#0C1516',
+        'dark-surface-bright': '#323B3C',
+        'dark-surface-container-lowest': '#071011',
+        'dark-surface-container-low': '#151D1F',
+        'dark-surface-container': '#192123',
+        'dark-surface-container-high': '#232B2D',
+        'dark-surface-container-highest': '#2E3638',
+        'dark-on-surface': '#DBE4E6',
+        'dark-surface-variant': '#45464E',
+        'dark-on-surface-variant': '#C6C6CE',
+        'dark-outline': '#8F9098',
+        'dark-outline-variant': '#45464E',
+        'dark-inverse-surface': '#DBE4E6',
+        'dark-inverse-on-surface': '#293234',
+        'dark-inverse-primary': '#525E7F',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Recursive:wght@400;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen bg-light-surface text-light-on-surface flex flex-col max-w-md mx-auto border-x border-light-outline-variant">
+
+    <!-- Onboarding Top Bar -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex flex-col gap-gutter-md border-b border-light-outline-variant bg-light-surface">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOE48A7yc_WPHi8pAtV6za6rNB0yznNvr62HsOi_T0X-PszLAxIJt8FVj_QuOps-2XYGRp9NlNdHdbz4NQF28H6DmEhZfBuNcWuWM2mgPvLhxsjRzAuqT1SmjPWZEXYLyKi0YK6Oim0QJqVXvuJGRbXIiv-tcLQKE2CS-TDYBIEjy53RR1YPmUHfgVfU84yBU531TD54smY0sHfPrp1XpCFzrwDd6DW9DEotlnFb9MdgCa6kI4_y-295boD_M" alt="VibeLedger logo" class="w-8 h-8 rounded object-cover shrink-0 border border-light-outline-variant" data-stitch-original-src="980912525700cebd===../../images/vibeledger_logo_mark.jpg">
+          <span class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">VibeLedger</span>
+        </div>
+        <span id="step-badge" class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-body-sm tabular-nums" data-design-text-token="body-sm">Step 1 of 3</span>
+      </div>
+
+      <!-- 3-Step Progress Track -->
+      <div class="grid grid-cols-3 gap-gutter-xs" aria-label="Registration progress">
+        <div id="prog-1" class="h-1.5 rounded-full bg-light-primary"></div>
+        <div id="prog-2" class="h-1.5 rounded-full bg-light-surface-container-high"></div>
+        <div id="prog-3" class="h-1.5 rounded-full bg-light-surface-container-high"></div>
+      </div>
+
+      <!-- Quick Step Switcher Pills for Previewing All States -->
+      <div class="flex items-center gap-gutter-xs" aria-label="Preview registration steps">
+        <button type="button" data-goto-step="1" class="step-pill px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-body text-body-sm" data-design-text-token="body-sm">1. Details</button>
+        <button type="button" data-goto-step="2" class="step-pill px-2.5 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-body text-body-sm" data-design-text-token="body-sm">2. OTP</button>
+        <button type="button" data-goto-step="3" class="step-pill px-2.5 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-body text-body-sm" data-design-text-token="body-sm">3. Family code</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-section">
+
+      <!-- STEP 1: Register Email & Mobile -->
+      <section id="step-1" aria-label="Account registration" class="flex flex-col gap-section">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Create your ledger account</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Verify both your email ID and mobile number with a one-time code to protect your household ledger.
+          </p>
+        </div>
+
+        <form id="step-1-form" class="p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <label for="reg-name" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Full name</label>
+            <input id="reg-name" type="text" required value="Maya Hayes" class="w-full px-3 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="reg-email" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Email ID</label>
+            <input id="reg-email" type="email" required value="maya.hayes@gmail.com" class="w-full px-3 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="reg-mobile" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Mobile number</label>
+            <input id="reg-mobile" type="tel" required value="+1 (415) 555-0194" class="w-full px-3 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-light-primary">
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="reg-age-group" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Age category</label>
+            <select id="reg-age-group" class="w-full px-3 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+              <option value="Gen Z (18–26)">Gen Z (18–26)</option>
+              <option value="Adult (27–59)" selected>Adult (27–59)</option>
+              <option value="Senior (60+)">Senior (60+)</option>
+              <option value="Teen (13–17)">Teen (13–17)</option>
+            </select>
+          </div>
+
+          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] text-income" aria-hidden="true">lock</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Protected by 2-factor Email + SMS OTP &amp; 256-bit encryption</span>
+          </div>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded bg-light-primary text-light-on-primary border border-light-primary hover:bg-light-secondary hover:border-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Send OTP codes</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- STEP 2: Dual OTP Confirmation & Security Verification -->
+      <section id="step-2" hidden aria-label="OTP verification" class="flex flex-col gap-section">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Verify security &amp; OTP codes</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Confirm both 6-digit codes sent to your email ID and mobile number to complete security verification.
+          </p>
+        </div>
+
+        <form id="step-2-form" class="p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+          <!-- Email OTP -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="email-otp" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Email OTP</label>
+              <span id="otp-email-target" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">maya.hayes@gmail.com</span>
+            </div>
+            <input id="email-otp" type="text" inputmode="numeric" maxlength="6" required value="482910" class="w-full px-3 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md text-light-on-surface tracking-widest text-center focus:border-light-primary focus:ring-light-primary">
+          </div>
+
+          <!-- Mobile OTP -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="mobile-otp" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Mobile SMS OTP</label>
+              <span id="otp-mobile-target" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">+1 (415) 555-0194</span>
+            </div>
+            <input id="mobile-otp" type="text" inputmode="numeric" maxlength="6" required value="739204" class="w-full px-3 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md text-light-on-surface tracking-widest text-center focus:border-light-primary focus:ring-light-primary">
+          </div>
+
+          <!-- Security Verification Checks -->
+          <div class="p-gutter-sm rounded-sm bg-income-container text-on-income-container border border-income flex flex-col gap-1">
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Security checks active</span>
+            </div>
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">256-bit TLS · Dual OTP 2FA · Passkey / Biometric ready</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm pt-1">
+            <button type="button" id="back-to-step-1" class="font-label text-label-lg text-light-secondary hover:text-light-primary">
+              <span data-design-text-token="label-lg">Edit email or mobile</span>
+            </button>
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Resend in 0:28</span>
+          </div>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded bg-light-primary text-light-on-primary border border-light-primary hover:bg-light-secondary hover:border-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Verify security &amp; continue</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- STEP 3: Family Member Code Mapping -->
+      <section id="step-3" hidden aria-label="Family member code mapping" class="flex flex-col gap-section">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Link your family code</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Map your login to a shared household so your income and expenses roll into the consolidated dashboard.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 p-1 rounded bg-light-surface-container-low border border-light-outline-variant gap-1" role="tablist">
+          <button id="mode-join-btn" type="button" role="tab" aria-selected="true" class="py-2 px-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Join family</span>
+          </button>
+          <button id="mode-create-btn" type="button" role="tab" aria-selected="false" class="py-2 px-3 rounded-sm bg-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Create new</span>
+          </button>
+        </div>
+
+        <!-- Join Existing Family -->
+        <div id="join-family-panel" class="p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <label for="family-code-input" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Family member code</label>
+            <input id="family-code-input" type="text" value="FAM-3104" placeholder="FAM-XXXX" class="w-full px-3 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-primary uppercase focus:border-light-primary focus:ring-light-primary">
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="member-role-select" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Your role in household</label>
+            <select id="member-role-select" class="w-full px-3 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+              <option value="Spouse / Partner">Spouse / Partner</option>
+              <option value="Parent">Parent</option>
+              <option value="Child">Child</option>
+              <option value="Roommate">Roommate</option>
+            </select>
+          </div>
+
+          <!-- Matched Household Preview -->
+          <div class="p-gutter-sm rounded-sm bg-income-container text-on-income-container border border-income flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">group</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Hayes Household matched</span>
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">2 linked members: Liam Hayes, Chloe Hayes</span>
+            </div>
+          </div>
+
+          <a href="../consolidated-dashboard/ConsolidatedDashboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded bg-light-primary text-light-on-primary border border-light-primary hover:bg-light-secondary hover:border-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Link &amp; open dashboard</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <!-- Create New Family -->
+        <div id="create-family-panel" hidden class="p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <label for="new-household-name" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Household name</label>
+            <input id="new-household-name" type="text" value="Hayes Household" class="w-full px-3 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          </div>
+
+          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Your shareable family code</span>
+              <span class="font-mono text-mono-md text-light-primary" data-design-text-token="mono-md">FAM-7824</span>
+            </div>
+            <button id="copy-new-code-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-label text-label-lg">
+              <span id="copy-code-label" data-design-text-token="label-lg">Copy code</span>
+            </button>
+          </div>
+
+          <a href="../consolidated-dashboard/ConsolidatedDashboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded bg-light-primary text-light-on-primary border border-light-primary hover:bg-light-secondary hover:border-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Create &amp; open dashboard</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const steps = [
+        document.getElementById('step-1'),
+        document.getElementById('step-2'),
+        document.getElementById('step-3')
+      ];
+      const progs = [
+        document.getElementById('prog-1'),
+        document.getElementById('prog-2'),
+        document.getElementById('prog-3')
+      ];
+      const stepBadge = document.getElementById('step-badge');
+      const stepPills = document.querySelectorAll('.step-pill');
+
+      function goToStep(num) {
+        steps.forEach((el, idx) => {
+          el.hidden = idx + 1 !== num;
+        });
+        progs.forEach((el, idx) => {
+          el.className = idx + 1 <= num
+            ? 'h-1.5 rounded-full bg-light-primary'
+            : 'h-1.5 rounded-full bg-light-surface-container-high';
+        });
+        stepBadge.textContent = 'Step ' + num + ' of 3';
+        stepPills.forEach(pill => {
+          const active = Number(pill.getAttribute('data-goto-step')) === num;
+          pill.className = active
+            ? 'step-pill px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-body text-body-sm'
+            : 'step-pill px-2.5 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-body text-body-sm';
+        });
+      }
+
+      stepPills.forEach(pill => {
+        pill.addEventListener('click', () => goToStep(Number(pill.getAttribute('data-goto-step'))));
+      });
+
+      document.getElementById('step-1-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('otp-email-target').textContent = document.getElementById('reg-email').value.trim();
+        document.getElementById('otp-mobile-target').textContent = document.getElementById('reg-mobile').value.trim();
+        goToStep(2);
+      });
+
+      document.getElementById('back-to-step-1').addEventListener('click', () => goToStep(1));
+
+      document.getElementById('step-2-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        goToStep(3);
+      });
+
+      const modeJoinBtn = document.getElementById('mode-join-btn');
+      const modeCreateBtn = document.getElementById('mode-create-btn');
+      const joinPanel = document.getElementById('join-family-panel');
+      const createPanel = document.getElementById('create-family-panel');
+
+      modeJoinBtn.addEventListener('click', () => {
+        modeJoinBtn.setAttribute('aria-selected', 'true');
+        modeCreateBtn.setAttribute('aria-selected', 'false');
+        modeJoinBtn.className = 'py-2 px-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change';
+        modeCreateBtn.className = 'py-2 px-3 rounded-sm bg-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change';
+        joinPanel.hidden = false;
+        createPanel.hidden = true;
+      });
+
+      modeCreateBtn.addEventListener('click', () => {
+        modeJoinBtn.setAttribute('aria-selected', 'false');
+        modeCreateBtn.setAttribute('aria-selected', 'true');
+        modeCreateBtn.className = 'py-2 px-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change';
+        modeJoinBtn.className = 'py-2 px-3 rounded-sm bg-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change';
+        joinPanel.hidden = true;
+        createPanel.hidden = false;
+      });
+
+      document.getElementById('copy-new-code-btn').addEventListener('click', () => {
+        document.getElementById('copy-code-label').textContent = 'Copied!';
+      });
+    })();
+  </script>
+
+
+</body></html>

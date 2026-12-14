@@ -1,0 +1,6 @@
+{
+  "name": "VibeLedger",
+  "description": "Age-inclusive family household ledger for tracking monthly income, daily expenses, user-wise comparison reports, and OTP-verified family linking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

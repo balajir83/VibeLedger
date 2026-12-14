@@ -1,0 +1,591 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User-Wise Reports &amp; Comparison — VibeLedger</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="63e3a373f7daf61c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'income': '#0F6B43',
+        'on-income': '#FFFFFF',
+        'income-container': '#D3F4E2',
+        'on-income-container': '#094329',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE8C2',
+        'on-warning-container': '#5C3500',
+        'light-primary': '#0E1A38',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DAE2FF',
+        'light-on-primary-container': '#0E1A38',
+        'light-secondary': '#4C6079',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE1FF',
+        'light-on-secondary-container': '#1D3249',
+        'light-tertiary': '#653D27',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCB',
+        'light-on-tertiary-container': '#311303',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F2FBFD',
+        'light-on-background': '#151D1F',
+        'light-surface': '#F2FBFD',
+        'light-surface-dim': '#D3DCDE',
+        'light-surface-bright': '#F2FBFD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#ECF5F7',
+        'light-surface-container': '#E7EFF1',
+        'light-surface-container-high': '#E1EAEC',
+        'light-surface-container-highest': '#DBE4E6',
+        'light-on-surface': '#151D1F',
+        'light-surface-variant': '#E2E2EB',
+        'light-on-surface-variant': '#45464E',
+        'light-outline': '#76777E',
+        'light-outline-variant': '#C6C6CE',
+        'light-inverse-surface': '#293234',
+        'light-inverse-on-surface': '#E9F2F4',
+        'light-inverse-primary': '#BAC6EC',
+        'dark-primary': '#BAC6EC',
+        'dark-on-primary': '#242F4E',
+        'dark-primary-container': '#051230',
+        'dark-on-primary-container': '#DAE2FF',
+        'dark-secondary': '#B3C8E5',
+        'dark-on-secondary': '#1D3249',
+        'dark-secondary-container': '#364B63',
+        'dark-on-secondary-container': '#D1E4FF',
+        'dark-tertiary': '#F4BA9D',
+        'dark-on-tertiary': '#4B2713',
+        'dark-tertiary-container': '#311303',
+        'dark-on-tertiary-container': '#FFDBCB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0C1516',
+        'dark-on-background': '#DBE4E6',
+        'dark-surface': '#0C1516',
+        'dark-surface-dim': '#0C1516',
+        'dark-surface-bright': '#323B3C',
+        'dark-surface-container-lowest': '#071011',
+        'dark-surface-container-low': '#151D1F',
+        'dark-surface-container': '#192123',
+        'dark-surface-container-high': '#232B2D',
+        'dark-surface-container-highest': '#2E3638',
+        'dark-on-surface': '#DBE4E6',
+        'dark-surface-variant': '#45464E',
+        'dark-on-surface-variant': '#C6C6CE',
+        'dark-outline': '#8F9098',
+        'dark-outline-variant': '#45464E',
+        'dark-inverse-surface': '#DBE4E6',
+        'dark-inverse-on-surface': '#293234',
+        'dark-inverse-primary': '#525E7F',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Recursive:wght@400;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen bg-light-surface text-light-on-surface flex flex-col max-w-md mx-auto border-x border-light-outline-variant">
+
+    <!-- Sticky Header (matching mobile shell) -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-3 flex items-center justify-between gap-gutter-sm">
+      <div class="flex flex-col">
+        <div class="flex items-center gap-gutter-xs">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOE48A7yc_WPHi8pAtV6za6rNB0yznNvr62HsOi_T0X-PszLAxIJt8FVj_QuOps-2XYGRp9NlNdHdbz4NQF28H6DmEhZfBuNcWuWM2mgPvLhxsjRzAuqT1SmjPWZEXYLyKi0YK6Oim0QJqVXvuJGRbXIiv-tcLQKE2CS-TDYBIEjy53RR1YPmUHfgVfU84yBU531TD54smY0sHfPrp1XpCFzrwDd6DW9DEotlnFb9MdgCa6kI4_y-295boD_M" alt="VibeLedger logo" class="w-7 h-7 rounded object-cover shrink-0 border border-light-outline-variant" data-stitch-original-src="980912525700cebd===../../images/vibeledger_logo_mark.jpg">
+          <span class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">VibeLedger</span>
+          <span class="px-2 py-0.5 rounded bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-md border border-light-outline-variant whitespace-nowrap" data-design-text-token="mono-md">FAM-3104</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[14px] text-income" aria-hidden="true">verified_user</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Reports &amp; comparison · Security verified</span>
+        </div>
+      </div>
+
+      <span class="px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface whitespace-nowrap" data-design-text-token="label-sm">Dec 2026</span>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin py-gutter-md pb-24 flex flex-col gap-section">
+
+      <!-- Period Switcher & Member Filter -->
+      <section aria-label="Report filters" class="flex flex-col gap-gutter-sm">
+        <div class="grid grid-cols-3 p-1 rounded bg-light-surface-container-low border border-light-outline-variant gap-1" role="tablist" aria-label="Report period">
+          <button type="button" data-period="dec" role="tab" aria-selected="true" class="m-period-tab py-2 px-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Dec 2026</span>
+          </button>
+          <button type="button" data-period="nov" role="tab" aria-selected="false" class="m-period-tab py-2 px-2 rounded-sm bg-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Nov 2026</span>
+          </button>
+          <button type="button" data-period="q4" role="tab" aria-selected="false" class="m-period-tab py-2 px-2 rounded-sm bg-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Q4 Total</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm overflow-x-auto py-0.5" aria-label="Filter by family member">
+          <button type="button" data-member="all" aria-pressed="true" class="m-report-chip shrink-0 inline-flex items-center px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary border border-light-primary font-body text-body-sm" data-design-text-token="body-sm">All ages (4)</button>
+          <button type="button" data-member="Maya" aria-pressed="false" class="m-report-chip shrink-0 inline-flex items-center px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-body-sm" data-design-text-token="body-sm">Maya (Adult)</button>
+          <button type="button" data-member="Liam" aria-pressed="false" class="m-report-chip shrink-0 inline-flex items-center px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-body-sm" data-design-text-token="body-sm">Liam (Adult)</button>
+          <button type="button" data-member="Arthur" aria-pressed="false" class="m-report-chip shrink-0 inline-flex items-center px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-body-sm" data-design-text-token="body-sm">Arthur (Senior)</button>
+          <button type="button" data-member="Chloe" aria-pressed="false" class="m-report-chip shrink-0 inline-flex items-center px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-body-sm" data-design-text-token="body-sm">Chloe (Gen Z)</button>
+        </div>
+      </section>
+
+      <!-- Summary Hero -->
+      <section aria-label="Report summary" class="flex flex-col gap-gutter-sm">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="w-full p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h1 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">User-wise report</h1>
+            <span id="m-rep-rate" class="px-2 py-0.5 rounded bg-income-container text-on-income-container font-label text-label-sm tabular-nums whitespace-nowrap" data-design-text-token="label-sm">45% saved</span>
+          </header>
+
+          <div>
+            <p id="m-rep-net" class="font-display text-display-lg-mobile text-light-on-surface tabular-nums" data-design-text-token="display-lg-mobile">$4,590.50</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Net savings across selected members</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+            <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Total income</span>
+              <span id="m-rep-inc" class="font-headline text-headline-md text-income tabular-nums" data-design-text-token="headline-md">+$10,300.00</span>
+            </div>
+            <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Total expenses</span>
+              <span id="m-rep-exp" class="font-headline text-headline-md text-light-error tabular-nums" data-design-text-token="headline-md">-$5,709.50</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- User-Wise Comparison Cards -->
+      <section aria-label="User-wise income and expenses" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">User-wise breakdown</h2>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">All age groups</span>
+        </div>
+
+        <div id="m-user-cards" class="flex flex-col gap-gutter-sm">
+          <!-- Rendered by script -->
+        </div>
+      </section>
+
+      <!-- Monthly Comparison (Oct–Dec 2026) -->
+      <section aria-label="Monthly comparison" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Monthly trend</h2>
+          <span class="px-2 py-0.5 rounded bg-income-container text-on-income-container font-label text-label-sm tabular-nums whitespace-nowrap" data-design-text-token="label-sm">+27.0% vs Nov</span>
+        </div>
+
+        <article class="w-full p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm divide-y divide-light-outline-variant">
+          <div class="pb-2 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Dec 2026</span>
+              <span class="font-label text-label-sm text-income tabular-nums" data-design-text-token="label-sm">Net $3,480.50 (41%)</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm font-body text-body-sm tabular-nums">
+              <span class="text-income" data-design-text-token="body-sm">In +$8,450</span>
+              <span class="text-light-error" data-design-text-token="body-sm">Out -$4,970</span>
+            </div>
+          </div>
+
+          <div class="pt-2.5 pb-2 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Nov 2026</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Net $2,740.00 (35%)</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm font-body text-body-sm tabular-nums">
+              <span class="text-income" data-design-text-token="body-sm">In +$7,920</span>
+              <span class="text-light-error" data-design-text-token="body-sm">Out -$5,180</span>
+            </div>
+          </div>
+
+          <div class="pt-2.5 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Oct 2026</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Net $2,330.00 (30%)</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm font-body text-body-sm tabular-nums">
+              <span class="text-income" data-design-text-token="body-sm">In +$7,640</span>
+              <span class="text-light-error" data-design-text-token="body-sm">Out -$5,310</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Per-Member Budget Limit Alerts -->
+      <section aria-label="Member budget limit alerts" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Budget alerts</h2>
+          <div class="flex items-center gap-gutter-xs">
+            <span id="m-budget-alerts-count" class="px-2 py-0.5 rounded bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">2 alerts</span>
+            <button id="m-open-caps-modal-btn" type="button" class="px-2.5 py-1 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Edit caps</button>
+          </div>
+        </div>
+
+        <div id="m-budget-alerts" class="flex flex-col gap-gutter-sm">
+          <!-- Populated by script -->
+        </div>
+      </section>
+
+      <!-- Category-Level Monthly Variance Drilldown -->
+      <section aria-label="Category monthly variance" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Category variance</h2>
+          <span class="font-body text-body-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="body-sm">Dec vs Nov</span>
+        </div>
+
+        <article class="w-full p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm divide-y divide-light-outline-variant" id="m-category-variance">
+          <!-- Populated by script -->
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Bottom App Shell Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-20 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <ul class="grid grid-cols-4">
+        <li>
+          <a href="#dashboard" class="flex flex-col items-center justify-center py-2.5 gap-0.5 text-light-on-surface-variant hover:text-light-on-surface border-t-2 border-transparent">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">dashboard</span>
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="#reports" aria-current="page" class="flex flex-col items-center justify-center py-2.5 gap-0.5 text-light-primary border-t-2 border-light-primary">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Reports</span>
+          </a>
+        </li>
+        <li>
+          <a href="#family" class="flex flex-col items-center justify-center py-2.5 gap-0.5 text-light-on-surface-variant hover:text-light-on-surface border-t-2 border-transparent">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">group</span>
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Family</span>
+          </a>
+        </li>
+        <li>
+          <a href="#account" class="flex flex-col items-center justify-center py-2.5 gap-0.5 text-light-on-surface-variant hover:text-light-on-surface border-t-2 border-transparent">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">verified_user</span>
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Account</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <!-- Edit Monthly Budget Caps Modal -->
+  <div id="m-caps-modal" hidden class="fixed inset-0 z-30 bg-light-inverse-surface/60 flex items-end justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="m-caps-modal-title">
+    <div class="w-full max-w-md rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col">
+          <h2 id="m-caps-modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Edit budget caps</h2>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Monthly spending limits</span>
+        </div>
+        <button id="m-close-caps-modal-btn" type="button" aria-label="Close modal" class="w-8 h-8 rounded bg-light-surface-container-low border border-light-outline-variant inline-flex items-center justify-center text-light-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <form id="m-caps-form" class="flex flex-col gap-gutter-sm">
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Maya (Adult)</span>
+            <input id="m-cap-maya" type="number" min="100" step="50" value="2400" class="w-full px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface tabular-nums">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Liam (Adult)</span>
+            <input id="m-cap-liam" type="number" min="100" step="50" value="2200" class="w-full px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface tabular-nums">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Arthur (Senior)</span>
+            <input id="m-cap-arthur" type="number" min="100" step="50" value="1000" class="w-full px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface tabular-nums">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Chloe (Gen Z)</span>
+            <input id="m-cap-chloe" type="number" min="100" step="50" value="700" class="w-full px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface tabular-nums">
+          </label>
+        </div>
+        <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-2 w-full py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg" data-design-text-token="label-lg">Save budget caps</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      let period = 'dec';
+      let member = 'all';
+
+      const DATA = {
+        dec: [
+          { id: 'Maya', name: 'Maya Hayes', age: 'Adult (34)', income: 4120, expenses: 2500, topCat: 'Housing' },
+          { id: 'Liam', name: 'Liam Hayes', age: 'Adult (36)', income: 3580, expenses: 1840, topCat: 'Housing' },
+          { id: 'Arthur', name: 'Arthur Hayes', age: 'Senior (68)', income: 1850, expenses: 740, topCat: 'Healthcare' },
+          { id: 'Chloe', name: 'Chloe Hayes', age: 'Gen Z (21)', income: 750, expenses: 629.50, topCat: 'Dining' }
+        ],
+        nov: [
+          { id: 'Maya', name: 'Maya Hayes', age: 'Adult (34)', income: 3900, expenses: 2620, topCat: 'Housing' },
+          { id: 'Liam', name: 'Liam Hayes', age: 'Adult (36)', income: 3420, expenses: 1910, topCat: 'Housing' },
+          { id: 'Arthur', name: 'Arthur Hayes', age: 'Senior (68)', income: 1850, expenses: 790, topCat: 'Healthcare' },
+          { id: 'Chloe', name: 'Chloe Hayes', age: 'Gen Z (21)', income: 680, expenses: 640, topCat: 'Dining' }
+        ],
+        q4: [
+          { id: 'Maya', name: 'Maya Hayes', age: 'Adult (34)', income: 11820, expenses: 7690, topCat: 'Housing' },
+          { id: 'Liam', name: 'Liam Hayes', age: 'Adult (36)', income: 10420, expenses: 5680, topCat: 'Housing' },
+          { id: 'Arthur', name: 'Arthur Hayes', age: 'Senior (68)', income: 5550, expenses: 2310, topCat: 'Healthcare' },
+          { id: 'Chloe', name: 'Chloe Hayes', age: 'Gen Z (21)', income: 2110, expenses: 1890, topCat: 'Dining' }
+        ]
+      };
+
+      function fmt(v) {
+        return '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function render() {
+        const rows = DATA[period].filter(r => member === 'all' || r.id === member);
+        const inc = rows.reduce((s, r) => s + r.income, 0);
+        const exp = rows.reduce((s, r) => s + r.expenses, 0);
+        const net = inc - exp;
+        const rate = inc > 0 ? Math.round((net / inc) * 100) : 0;
+
+        document.getElementById('m-rep-inc').textContent = '+' + fmt(inc);
+        document.getElementById('m-rep-exp').textContent = '-' + fmt(exp);
+        document.getElementById('m-rep-net').textContent = fmt(net);
+        document.getElementById('m-rep-rate').textContent = rate + '% saved';
+
+        const maxVal = Math.max(...rows.map(r => Math.max(r.income, r.expenses)), 1);
+
+        document.getElementById('m-user-cards').innerHTML = rows.map(r => {
+          const rNet = r.income - r.expenses;
+          const rRate = r.income > 0 ? Math.round((rNet / r.income) * 100) : 0;
+          const incW = Math.max(8, Math.round((r.income / maxVal) * 100));
+          const expW = Math.max(8, Math.round((r.expenses / maxVal) * 100));
+
+          return `
+            <article class="p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">${r.name}</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">${r.age} · Top: ${r.topCat}</span>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-income-container text-on-income-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">${rRate}% saved</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Income</span>
+                  <span class="font-label text-label-sm text-income tabular-nums" data-design-text-token="label-sm">+${fmt(r.income)}</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full bg-income rounded-full" style="width: ${incW}%"></div>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Expenses</span>
+                  <span class="font-label text-label-sm text-light-error tabular-nums" data-design-text-token="label-sm">-${fmt(r.expenses)}</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full bg-light-error rounded-full" style="width: ${expW}%"></div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        const caps = window.__klMobileBudgetCaps || (window.__klMobileBudgetCaps = { Maya: 2400, Liam: 2200, Arthur: 1000, Chloe: 700 });
+        const scale = period === 'q4' ? 3 : 1;
+        let alertCount = 0;
+        document.getElementById('m-budget-alerts').innerHTML = rows.map(r => {
+          const cap = caps[r.id] * scale;
+          const pct = Math.round((r.expenses / cap) * 100);
+          const barW = Math.min(100, pct);
+          let badgeClass = 'bg-income-container text-on-income-container';
+          let barClass = 'bg-income';
+          let statusLabel = 'Within cap';
+          if (pct > 100) {
+            alertCount++;
+            badgeClass = 'bg-light-error-container text-light-on-error-container';
+            barClass = 'bg-light-error';
+            statusLabel = 'Over by ' + fmt(r.expenses - cap);
+          } else if (pct >= 88) {
+            alertCount++;
+            badgeClass = 'bg-warning-container text-on-warning-container';
+            barClass = 'bg-warning';
+            statusLabel = pct + '% used';
+          }
+          return `
+            <article class="p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">${r.name}</span>
+                <span class="px-2 py-0.5 rounded ${badgeClass} font-label text-label-sm tabular-nums whitespace-nowrap" data-design-text-token="label-sm">${statusLabel}</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                <span data-design-text-token="body-sm">${fmt(r.expenses)} spent</span>
+                <span data-design-text-token="body-sm">${fmt(cap)} cap</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-full ${barClass} rounded-full" style="width: ${barW}%"></div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        document.getElementById('m-budget-alerts-count').textContent = alertCount + (alertCount === 1 ? ' alert' : ' alerts');
+
+        const CATS = [
+          { name: 'Housing', nov: 2250, dec: 2250 },
+          { name: 'Groceries', nov: 690, dec: 642 },
+          { name: 'Dining', nov: 270, dec: 318 },
+          { name: 'Utilities', nov: 235, dec: 215 },
+          { name: 'Transport', nov: 210, dec: 184 },
+          { name: 'Healthcare', nov: 340, dec: 310 }
+        ];
+        const mFactor = member === 'all' ? 1 : (member === 'Maya' ? 0.44 : member === 'Liam' ? 0.32 : member === 'Arthur' ? 0.13 : 0.11);
+        document.getElementById('m-category-variance').innerHTML = CATS.map((c, idx) => {
+          const nov = Math.round(c.nov * mFactor);
+          const dec = Math.round(c.dec * mFactor);
+          const diff = dec - nov;
+          const pct = nov > 0 ? ((diff / nov) * 100).toFixed(1) : '0.0';
+          const diffColor = diff > 0 ? 'text-light-error' : (diff < 0 ? 'text-income' : 'text-light-on-surface-variant');
+          const sign = diff > 0 ? '+' : (diff < 0 ? '-' : '');
+          const label = diff === 0 ? '$0 (0.0%)' : `${sign}$${Math.abs(diff).toLocaleString()} (${sign}${Math.abs(pct)}%)`;
+          return `
+            <div class="${idx > 0 ? 'pt-2.5' : ''} ${idx < CATS.length - 1 ? 'pb-2' : ''} flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">${c.name}</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Nov $${nov.toLocaleString()} · Dec $${dec.toLocaleString()}</span>
+              </div>
+              <span class="font-label text-label-sm ${diffColor} tabular-nums whitespace-nowrap" data-design-text-token="label-sm">${label}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.querySelectorAll('.m-period-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          period = btn.getAttribute('data-period');
+          document.querySelectorAll('.m-period-tab').forEach(t => {
+            const active = t.getAttribute('data-period') === period;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'm-period-tab py-2 px-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap transition-colors duration-state-change ease-state-change'
+              : 'm-period-tab py-2 px-2 rounded-sm bg-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change ease-state-change';
+          });
+          render();
+        });
+      });
+
+      document.querySelectorAll('.m-report-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          member = btn.getAttribute('data-member');
+          document.querySelectorAll('.m-report-chip').forEach(c => {
+            const active = c.getAttribute('data-member') === member;
+            c.setAttribute('aria-pressed', String(active));
+            c.className = active
+              ? 'm-report-chip shrink-0 inline-flex items-center px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary border border-light-primary font-body text-body-sm'
+              : 'm-report-chip shrink-0 inline-flex items-center px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-body-sm';
+          });
+          render();
+        });
+      });
+
+      const mCapsModal = document.getElementById('m-caps-modal');
+      document.getElementById('m-open-caps-modal-btn').addEventListener('click', () => {
+        const caps = window.__klMobileBudgetCaps || { Maya: 2400, Liam: 2200, Arthur: 1000, Chloe: 700 };
+        document.getElementById('m-cap-maya').value = caps.Maya;
+        document.getElementById('m-cap-liam').value = caps.Liam;
+        document.getElementById('m-cap-arthur').value = caps.Arthur;
+        document.getElementById('m-cap-chloe').value = caps.Chloe;
+        mCapsModal.hidden = false;
+      });
+      document.getElementById('m-close-caps-modal-btn').addEventListener('click', () => { mCapsModal.hidden = true; });
+      document.getElementById('m-caps-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        window.__klMobileBudgetCaps = {
+          Maya: Math.max(100, parseFloat(document.getElementById('m-cap-maya').value) || 2400),
+          Liam: Math.max(100, parseFloat(document.getElementById('m-cap-liam').value) || 2200),
+          Arthur: Math.max(100, parseFloat(document.getElementById('m-cap-arthur').value) || 1000),
+          Chloe: Math.max(100, parseFloat(document.getElementById('m-cap-chloe').value) || 700)
+        };
+        mCapsModal.hidden = true;
+        render();
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

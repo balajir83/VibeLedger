@@ -1,0 +1,748 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User-Wise Comparison &amp; Reports — VibeLedger</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="63e3a373f7daf61c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'income': '#0F6B43',
+        'on-income': '#FFFFFF',
+        'income-container': '#D3F4E2',
+        'on-income-container': '#094329',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE8C2',
+        'on-warning-container': '#5C3500',
+        'light-primary': '#0E1A38',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DAE2FF',
+        'light-on-primary-container': '#0E1A38',
+        'light-secondary': '#4C6079',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE1FF',
+        'light-on-secondary-container': '#1D3249',
+        'light-tertiary': '#653D27',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCB',
+        'light-on-tertiary-container': '#311303',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F2FBFD',
+        'light-on-background': '#151D1F',
+        'light-surface': '#F2FBFD',
+        'light-surface-dim': '#D3DCDE',
+        'light-surface-bright': '#F2FBFD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#ECF5F7',
+        'light-surface-container': '#E7EFF1',
+        'light-surface-container-high': '#E1EAEC',
+        'light-surface-container-highest': '#DBE4E6',
+        'light-on-surface': '#151D1F',
+        'light-surface-variant': '#E2E2EB',
+        'light-on-surface-variant': '#45464E',
+        'light-outline': '#76777E',
+        'light-outline-variant': '#C6C6CE',
+        'light-inverse-surface': '#293234',
+        'light-inverse-on-surface': '#E9F2F4',
+        'light-inverse-primary': '#BAC6EC',
+        'dark-primary': '#BAC6EC',
+        'dark-on-primary': '#242F4E',
+        'dark-primary-container': '#051230',
+        'dark-on-primary-container': '#DAE2FF',
+        'dark-secondary': '#B3C8E5',
+        'dark-on-secondary': '#1D3249',
+        'dark-secondary-container': '#364B63',
+        'dark-on-secondary-container': '#D1E4FF',
+        'dark-tertiary': '#F4BA9D',
+        'dark-on-tertiary': '#4B2713',
+        'dark-tertiary-container': '#311303',
+        'dark-on-tertiary-container': '#FFDBCB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0C1516',
+        'dark-on-background': '#DBE4E6',
+        'dark-surface': '#0C1516',
+        'dark-surface-dim': '#0C1516',
+        'dark-surface-bright': '#323B3C',
+        'dark-surface-container-lowest': '#071011',
+        'dark-surface-container-low': '#151D1F',
+        'dark-surface-container': '#192123',
+        'dark-surface-container-high': '#232B2D',
+        'dark-surface-container-highest': '#2E3638',
+        'dark-on-surface': '#DBE4E6',
+        'dark-surface-variant': '#45464E',
+        'dark-on-surface-variant': '#C6C6CE',
+        'dark-outline': '#8F9098',
+        'dark-outline-variant': '#45464E',
+        'dark-inverse-surface': '#DBE4E6',
+        'dark-inverse-on-surface': '#293234',
+        'dark-inverse-primary': '#525E7F',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Recursive:wght@400;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen bg-light-surface text-light-on-surface flex">
+
+    <!-- Persistent Left Sidebar (matching WebDashboard shell) -->
+    <aside class="w-64 shrink-0 min-h-screen bg-light-surface-container-low border-r border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand & Family Code -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOE48A7yc_WPHi8pAtV6za6rNB0yznNvr62HsOi_T0X-PszLAxIJt8FVj_QuOps-2XYGRp9NlNdHdbz4NQF28H6DmEhZfBuNcWuWM2mgPvLhxsjRzAuqT1SmjPWZEXYLyKi0YK6Oim0QJqVXvuJGRbXIiv-tcLQKE2CS-TDYBIEjy53RR1YPmUHfgVfU84yBU531TD54smY0sHfPrp1XpCFzrwDd6DW9DEotlnFb9MdgCa6kI4_y-295boD_M" alt="VibeLedger logo" class="w-8 h-8 rounded object-cover shrink-0 border border-light-outline-variant" data-stitch-original-src="980912525700cebd===../../images/vibeledger_logo_mark.jpg">
+            <span class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">VibeLedger</span>
+          </div>
+
+          <div class="p-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-between gap-gutter-xs">
+            <div class="flex flex-col">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Hayes Household</span>
+              <span class="font-mono text-mono-md text-light-primary" data-design-text-token="mono-md">FAM-3104</span>
+            </div>
+            <button id="copy-fam-code-btn" type="button" class="px-2 py-1 rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-body text-body-sm" data-design-text-token="body-sm">Copy</button>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary navigation">
+          <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="flex flex-col gap-gutter-xs">
+            <li>
+              <a href="#dashboard" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container font-body text-body-md">
+                <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">dashboard</span>
+                <span data-design-text-token="body-md">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="#daily-log" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container font-body text-body-md">
+                <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">receipt_long</span>
+                <span data-design-text-token="body-md">Daily ledger</span>
+              </a>
+            </li>
+            <li>
+              <a href="#reports" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bar_chart</span>
+                <span data-design-text-token="label-lg">Reports</span>
+              </a>
+            </li>
+            <li>
+              <a href="#family" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container font-body text-body-md">
+                <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">group</span>
+                <span data-design-text-token="body-md">Family members</span>
+              </a>
+            </li>
+            <li>
+              <a href="#security" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-container font-body text-body-md">
+                <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">verified_user</span>
+                <span data-design-text-token="body-md">OTP &amp; login</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Verified Login Identity -->
+      <div class="p-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 shrink-0 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center font-label text-label-lg">MH</div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-lg text-light-on-surface truncate" data-design-text-token="label-lg">Maya Hayes</span>
+          <span class="font-body text-body-sm text-income truncate" data-design-text-token="body-sm">Security verified · 2FA</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">User-wise comparison &amp; reports</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- Period Comparison Switcher -->
+          <div class="flex items-center p-1 rounded bg-light-surface-container-low border border-light-outline-variant gap-1" role="tablist" aria-label="Report period">
+            <button type="button" data-period="dec" role="tab" aria-selected="true" class="period-tab py-1.5 px-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Dec 2026</span>
+            </button>
+            <button type="button" data-period="nov" role="tab" aria-selected="false" class="period-tab py-1.5 px-3 rounded-sm bg-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Nov 2026</span>
+            </button>
+            <button type="button" data-period="q4" role="tab" aria-selected="false" class="period-tab py-1.5 px-3 rounded-sm bg-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Q4 Summary</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Reports Content -->
+      <main class="flex-1 p-gutter-lg max-w-[1200px] w-full flex flex-col gap-section">
+
+        <!-- Member Filter Row -->
+        <section aria-label="Filter report by member" class="flex items-center justify-between gap-gutter-md flex-wrap">
+          <div class="flex items-center gap-gutter-xs flex-wrap" id="report-member-chips">
+            <button type="button" data-member="all" aria-pressed="true" class="report-chip px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary border border-light-primary font-body text-body-sm whitespace-nowrap" data-design-text-token="body-sm">All ages (4)</button>
+            <button type="button" data-member="Maya" aria-pressed="false" class="report-chip px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low font-body text-body-sm whitespace-nowrap" data-design-text-token="body-sm">Maya (Adult)</button>
+            <button type="button" data-member="Liam" aria-pressed="false" class="report-chip px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low font-body text-body-sm whitespace-nowrap" data-design-text-token="body-sm">Liam (Adult)</button>
+            <button type="button" data-member="Arthur" aria-pressed="false" class="report-chip px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low font-body text-body-sm whitespace-nowrap" data-design-text-token="body-sm">Arthur (Senior)</button>
+            <button type="button" data-member="Chloe" aria-pressed="false" class="report-chip px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low font-body text-body-sm whitespace-nowrap" data-design-text-token="body-sm">Chloe (Gen Z)</button>
+          </div>
+
+          <span id="report-period-badge" class="px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="body-sm">Comparing Dec 2026 vs Nov 2026</span>
+        </section>
+
+        <!-- 3-Metric Report Summary Strip -->
+        <section aria-label="Comparison summary metrics" class="grid grid-cols-3 gap-gutter-md items-stretch">
+          <article class="h-full p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Combined income</span>
+              <span id="rep-income-delta" class="px-2 py-0.5 rounded bg-income-container text-on-income-container font-label text-label-sm tabular-nums whitespace-nowrap" data-design-text-token="label-sm">+6.7% MoM</span>
+            </div>
+            <p id="rep-income-total" class="font-display text-display-lg text-income tabular-nums" data-design-text-token="display-lg">+$10,300.00</p>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Gross inflows across selected members</span>
+          </article>
+
+          <article class="h-full p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Combined expenses</span>
+              <span id="rep-expense-delta" class="px-2 py-0.5 rounded bg-income-container text-on-income-container font-label text-label-sm tabular-nums whitespace-nowrap" data-design-text-token="label-sm">-4.1% MoM</span>
+            </div>
+            <p id="rep-expense-total" class="font-display text-display-lg text-light-error tabular-nums" data-design-text-token="display-lg">-$5,709.50</p>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Total outflows across all categories</span>
+          </article>
+
+          <article class="h-full p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Net savings</span>
+              <span id="rep-net-rate" class="px-2 py-0.5 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums whitespace-nowrap" data-design-text-token="label-sm">45% rate</span>
+            </div>
+            <p id="rep-net-total" class="font-display text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">$4,590.50</p>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Retained surplus for selected period</span>
+          </article>
+        </section>
+
+        <!-- 2-Column Visual Comparison: User-Wise Bars (Left 7) + Monthly Comparison (Right 5) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+
+          <!-- User-Wise Income vs Expenses Visual Comparison -->
+          <section aria-label="User-wise income and expenses chart" class="lg:col-span-7 h-full p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+              <div class="flex flex-col">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">User-wise income vs. expenses</h2>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Side-by-side comparison across Adult, Gen Z, and Senior logins</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                <span class="inline-flex items-center gap-1.5 font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-income inline-block"></span>Income
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-light-error inline-block"></span>Expenses
+                </span>
+              </div>
+            </div>
+
+            <div id="user-bars-container" class="flex flex-col gap-gutter-md">
+              <!-- Rendered by script -->
+            </div>
+          </section>
+
+          <!-- Monthly Trend Comparison (Oct / Nov / Dec 2026) -->
+          <section aria-label="Monthly trend comparison" class="lg:col-span-5 h-full p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Monthly comparison</h2>
+              <span class="font-body text-body-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="body-sm">Oct – Dec 2026</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Dec 2026 (Current)</span>
+                  <span class="px-2 py-0.5 rounded bg-income-container text-on-income-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+27.0% net</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm font-body text-body-sm tabular-nums">
+                  <span class="text-income" data-design-text-token="body-sm">In +$8,450.00</span>
+                  <span class="text-light-error" data-design-text-token="body-sm">Out -$4,969.50</span>
+                  <span class="text-light-on-surface" data-design-text-token="body-sm">Net $3,480.50</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden flex">
+                  <div class="h-full bg-income" style="width: 63%"></div>
+                  <div class="h-full bg-light-error" style="width: 37%"></div>
+                </div>
+              </div>
+
+              <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Nov 2026</span>
+                  <span class="px-2 py-0.5 rounded bg-income-container text-on-income-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+17.6% net</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm font-body text-body-sm tabular-nums">
+                  <span class="text-income" data-design-text-token="body-sm">In +$7,920.00</span>
+                  <span class="text-light-error" data-design-text-token="body-sm">Out -$5,180.00</span>
+                  <span class="text-light-on-surface" data-design-text-token="body-sm">Net $2,740.00</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden flex">
+                  <div class="h-full bg-income" style="width: 60%"></div>
+                  <div class="h-full bg-light-error" style="width: 40%"></div>
+                </div>
+              </div>
+
+              <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Oct 2026</span>
+                  <span class="px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Baseline</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm font-body text-body-sm tabular-nums">
+                  <span class="text-income" data-design-text-token="body-sm">In +$7,640.00</span>
+                  <span class="text-light-error" data-design-text-token="body-sm">Out -$5,310.00</span>
+                  <span class="text-light-on-surface" data-design-text-token="body-sm">Net $2,330.00</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden flex">
+                  <div class="h-full bg-income" style="width: 59%"></div>
+                  <div class="h-full bg-light-error" style="width: 41%"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Detailed User-Wise Comparison Report Table -->
+        <section aria-label="User-wise financial report table" class="p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">User-wise income &amp; expense report</h2>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Verified member breakdown with savings rate, MoM variance, and top category</span>
+            </div>
+            <span class="font-mono text-mono-md text-light-secondary" data-design-text-token="mono-md">FAM-3104</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant text-light-on-surface-variant">
+                  <th class="py-2.5 pr-3 font-label text-label-lg" data-design-text-token="label-lg">Member</th>
+                  <th class="py-2.5 px-3 font-label text-label-lg" data-design-text-token="label-lg">Age group</th>
+                  <th class="py-2.5 px-3 text-right font-label text-label-lg" data-design-text-token="label-lg">Income</th>
+                  <th class="py-2.5 px-3 text-right font-label text-label-lg" data-design-text-token="label-lg">Expenses</th>
+                  <th class="py-2.5 px-3 text-right font-label text-label-lg" data-design-text-token="label-lg">Net saved</th>
+                  <th class="py-2.5 px-3 text-right font-label text-label-lg" data-design-text-token="label-lg">Savings rate</th>
+                  <th class="py-2.5 pl-3 font-label text-label-lg" data-design-text-token="label-lg">Top category</th>
+                </tr>
+              </thead>
+              <tbody id="report-table-body" class="divide-y divide-light-outline-variant">
+                <!-- Populated by script -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 2-Column Drilldown: Per-Member Budget Limit Alerts + Category Monthly Variance -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+
+          <!-- Per-Member Budget Limit Alerts -->
+          <section aria-label="Member budget limit alerts" class="lg:col-span-5 h-full p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Budget limit alerts</h2>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Monthly spending caps per member</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span id="budget-alerts-count" class="px-2 py-0.5 rounded bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">2 alerts</span>
+                <button id="open-caps-modal-btn" type="button" class="px-2.5 py-1 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Edit caps</button>
+              </div>
+            </div>
+
+            <div id="budget-alerts-list" class="flex flex-col gap-gutter-sm">
+              <!-- Populated by script -->
+            </div>
+          </section>
+
+          <!-- Category-Level Monthly Variance Drilldown -->
+          <section aria-label="Category monthly variance" class="lg:col-span-7 h-full p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+              <div class="flex flex-col">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Category monthly variance</h2>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Dec 2026 vs. Nov 2026 spending shift by category</span>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="body-sm">6 categories</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline-variant text-light-on-surface-variant">
+                    <th class="py-2 pr-3 font-label text-label-lg" data-design-text-token="label-lg">Category</th>
+                    <th class="py-2 px-3 text-right font-label text-label-lg" data-design-text-token="label-lg">Nov 2026</th>
+                    <th class="py-2 px-3 text-right font-label text-label-lg" data-design-text-token="label-lg">Dec 2026</th>
+                    <th class="py-2 pl-3 text-right font-label text-label-lg" data-design-text-token="label-lg">Variance</th>
+                  </tr>
+                </thead>
+                <tbody id="category-variance-tbody" class="divide-y divide-light-outline-variant">
+                  <!-- Populated by script -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Edit Monthly Budget Caps Modal -->
+  <div id="caps-modal" hidden class="fixed inset-0 z-30 bg-light-inverse-surface/60 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="caps-modal-title">
+    <div class="w-full max-w-md rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col">
+          <h2 id="caps-modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Edit monthly budget caps</h2>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Update alert thresholds per family member</span>
+        </div>
+        <button id="close-caps-modal-btn" type="button" aria-label="Close modal" class="w-8 h-8 rounded bg-light-surface-container-low border border-light-outline-variant inline-flex items-center justify-center text-light-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <form id="caps-form" class="flex flex-col gap-gutter-sm">
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Maya (Adult)</span>
+            <input id="cap-maya" type="number" min="100" step="50" value="2400" class="w-full px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface tabular-nums">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Liam (Adult)</span>
+            <input id="cap-liam" type="number" min="100" step="50" value="2200" class="w-full px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface tabular-nums">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Arthur (Senior)</span>
+            <input id="cap-arthur" type="number" min="100" step="50" value="1000" class="w-full px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface tabular-nums">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Chloe (Gen Z)</span>
+            <input id="cap-chloe" type="number" min="100" step="50" value="700" class="w-full px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface tabular-nums">
+          </label>
+        </div>
+        <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-2 w-full py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg" data-design-text-token="label-lg">Save budget caps</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      let currentPeriod = 'dec';
+      let currentMember = 'all';
+
+      const MEMBER_DATA = {
+        dec: [
+          { id: 'Maya', name: 'Maya Hayes', role: 'Primary Admin', ageGroup: 'Adult (34)', income: 4120.00, expenses: 2500.00, topCat: 'Housing ($1,450)' },
+          { id: 'Liam', name: 'Liam Hayes', role: 'Spouse / Partner', ageGroup: 'Adult (36)', income: 3580.00, expenses: 1840.00, topCat: 'Housing ($800)' },
+          { id: 'Arthur', name: 'Arthur Hayes', role: 'Parent', ageGroup: 'Senior (68)', income: 1850.00, expenses: 740.00, topCat: 'Healthcare ($310)' },
+          { id: 'Chloe', name: 'Chloe Hayes', role: 'Young Adult', ageGroup: 'Gen Z (21)', income: 750.00, expenses: 629.50, topCat: 'Dining ($218)' }
+        ],
+        nov: [
+          { id: 'Maya', name: 'Maya Hayes', role: 'Primary Admin', ageGroup: 'Adult (34)', income: 3900.00, expenses: 2620.00, topCat: 'Housing ($1,450)' },
+          { id: 'Liam', name: 'Liam Hayes', role: 'Spouse / Partner', ageGroup: 'Adult (36)', income: 3420.00, expenses: 1910.00, topCat: 'Housing ($800)' },
+          { id: 'Arthur', name: 'Arthur Hayes', role: 'Parent', ageGroup: 'Senior (68)', income: 1850.00, expenses: 790.00, topCat: 'Healthcare ($340)' },
+          { id: 'Chloe', name: 'Chloe Hayes', role: 'Young Adult', ageGroup: 'Gen Z (21)', income: 680.00, expenses: 640.00, topCat: 'Dining ($245)' }
+        ],
+        q4: [
+          { id: 'Maya', name: 'Maya Hayes', role: 'Primary Admin', ageGroup: 'Adult (34)', income: 11820.00, expenses: 7690.00, topCat: 'Housing ($4,350)' },
+          { id: 'Liam', name: 'Liam Hayes', role: 'Spouse / Partner', ageGroup: 'Adult (36)', income: 10420.00, expenses: 5680.00, topCat: 'Housing ($2,400)' },
+          { id: 'Arthur', name: 'Arthur Hayes', role: 'Parent', ageGroup: 'Senior (68)', income: 5550.00, expenses: 2310.00, topCat: 'Healthcare ($980)' },
+          { id: 'Chloe', name: 'Chloe Hayes', role: 'Young Adult', ageGroup: 'Gen Z (21)', income: 2110.00, expenses: 1890.00, topCat: 'Dining ($690)' }
+        ]
+      };
+
+      const PERIOD_LABELS = {
+        dec: 'Comparing Dec 2026 vs Nov 2026',
+        nov: 'Comparing Nov 2026 vs Oct 2026',
+        q4: 'Q4 2026 Consolidated (Oct – Dec)'
+      };
+
+      function fmt(val) {
+        return '$' + Math.abs(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function renderReport() {
+        const list = MEMBER_DATA[currentPeriod].filter(m => currentMember === 'all' || m.id === currentMember);
+        const totalInc = list.reduce((s, m) => s + m.income, 0);
+        const totalExp = list.reduce((s, m) => s + m.expenses, 0);
+        const totalNet = totalInc - totalExp;
+        const netRate = totalInc > 0 ? Math.round((totalNet / totalInc) * 100) : 0;
+
+        document.getElementById('report-period-badge').textContent = PERIOD_LABELS[currentPeriod];
+        document.getElementById('rep-income-total').textContent = '+' + fmt(totalInc);
+        document.getElementById('rep-expense-total').textContent = '-' + fmt(totalExp);
+        document.getElementById('rep-net-total').textContent = fmt(totalNet);
+        document.getElementById('rep-net-rate').textContent = netRate + '% rate';
+
+        const maxVal = Math.max(...list.map(m => Math.max(m.income, m.expenses)), 1);
+
+        document.getElementById('user-bars-container').innerHTML = list.map(m => {
+          const incW = Math.max(6, Math.round((m.income / maxVal) * 100));
+          const expW = Math.max(6, Math.round((m.expenses / maxVal) * 100));
+          const net = m.income - m.expenses;
+          return `
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">${m.name}</span>
+                  <span class="px-2 py-0.5 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">${m.ageGroup}</span>
+                </div>
+                <span class="font-label text-label-lg text-income tabular-nums" data-design-text-token="label-lg">Net +${fmt(net)}</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-16 shrink-0 font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Income</span>
+                <div class="flex-1 h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full bg-income rounded-full" style="width: ${incW}%"></div>
+                </div>
+                <span class="w-24 shrink-0 text-right font-body text-body-sm text-income tabular-nums" data-design-text-token="body-sm">+${fmt(m.income)}</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-16 shrink-0 font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Expenses</span>
+                <div class="flex-1 h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full bg-light-error rounded-full" style="width: ${expW}%"></div>
+                </div>
+                <span class="w-24 shrink-0 text-right font-body text-body-sm text-light-error tabular-nums" data-design-text-token="body-sm">-${fmt(m.expenses)}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('report-table-body').innerHTML = list.map(m => {
+          const net = m.income - m.expenses;
+          const rate = m.income > 0 ? Math.round((net / m.income) * 100) : 0;
+          return `
+            <tr>
+              <td class="py-3 pr-3">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">${m.name}</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">${m.role}</span>
+                </div>
+              </td>
+              <td class="py-3 px-3">
+                <span class="inline-flex px-2.5 py-0.5 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">${m.ageGroup}</span>
+              </td>
+              <td class="py-3 px-3 text-right font-label text-label-lg text-income tabular-nums" data-design-text-token="label-lg">+${fmt(m.income)}</td>
+              <td class="py-3 px-3 text-right font-label text-label-lg text-light-error tabular-nums" data-design-text-token="label-lg">-${fmt(m.expenses)}</td>
+              <td class="py-3 px-3 text-right font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">+${fmt(net)}</td>
+              <td class="py-3 px-3 text-right">
+                <span class="px-2 py-0.5 rounded bg-income-container text-on-income-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">${rate}%</span>
+              </td>
+              <td class="py-3 pl-3 font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">${m.topCat}</td>
+            </tr>
+          `;
+        }).join('');
+
+        const budgetCaps = window.__klBudgetCaps || (window.__klBudgetCaps = { Maya: 2400, Liam: 2200, Arthur: 1000, Chloe: 700 });
+        const scale = currentPeriod === 'q4' ? 3 : 1;
+        let alertCount = 0;
+        document.getElementById('budget-alerts-list').innerHTML = list.map(m => {
+          const cap = budgetCaps[m.id] * scale;
+          const pct = Math.round((m.expenses / cap) * 100);
+          const barW = Math.min(100, pct);
+          let badgeClass = 'bg-income-container text-on-income-container';
+          let barClass = 'bg-income';
+          let statusLabel = 'Within cap';
+          if (pct > 100) {
+            alertCount++;
+            badgeClass = 'bg-light-error-container text-light-on-error-container';
+            barClass = 'bg-light-error';
+            statusLabel = 'Over by ' + fmt(m.expenses - cap);
+          } else if (pct >= 88) {
+            alertCount++;
+            badgeClass = 'bg-warning-container text-on-warning-container';
+            barClass = 'bg-warning';
+            statusLabel = pct + '% used';
+          }
+          return `
+            <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">${m.name}</span>
+                <span class="px-2 py-0.5 rounded ${badgeClass} font-label text-label-sm tabular-nums whitespace-nowrap" data-design-text-token="label-sm">${statusLabel}</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                <span data-design-text-token="body-sm">${fmt(m.expenses)} spent</span>
+                <span data-design-text-token="body-sm">${fmt(cap)} cap</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-full ${barClass} rounded-full" style="width: ${barW}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('budget-alerts-count').textContent = alertCount + (alertCount === 1 ? ' alert' : ' alerts');
+
+        const CAT_VARIANCE = [
+          { name: 'Housing', icon: 'home', nov: 2250, dec: 2250 },
+          { name: 'Groceries', icon: 'shopping_bag', nov: 690, dec: 642 },
+          { name: 'Dining', icon: 'restaurant', nov: 270, dec: 318 },
+          { name: 'Utilities', icon: 'bolt', nov: 235, dec: 215 },
+          { name: 'Transport', icon: 'directions_transit', nov: 210, dec: 184 },
+          { name: 'Healthcare', icon: 'medical_services', nov: 340, dec: 310 }
+        ];
+        const memberFactor = currentMember === 'all' ? 1 : (currentMember === 'Maya' ? 0.44 : currentMember === 'Liam' ? 0.32 : currentMember === 'Arthur' ? 0.13 : 0.11);
+        document.getElementById('category-variance-tbody').innerHTML = CAT_VARIANCE.map(c => {
+          const nov = Math.round(c.nov * memberFactor);
+          const dec = Math.round(c.dec * memberFactor);
+          const diff = dec - nov;
+          const pct = nov > 0 ? ((diff / nov) * 100).toFixed(1) : '0.0';
+          const diffColor = diff > 0 ? 'text-light-error' : (diff < 0 ? 'text-income' : 'text-light-on-surface-variant');
+          const sign = diff > 0 ? '+' : (diff < 0 ? '-' : '');
+          const label = diff === 0 ? '$0 (0.0%)' : `${sign}$${Math.abs(diff).toLocaleString()} (${sign}${Math.abs(pct)}%)`;
+          return `
+            <tr>
+              <td class="py-2.5 pr-3">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">${c.icon}</span>
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">${c.name}</span>
+                </div>
+              </td>
+              <td class="py-2.5 px-3 text-right font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">$${nov.toLocaleString()}</td>
+              <td class="py-2.5 px-3 text-right font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">$${dec.toLocaleString()}</td>
+              <td class="py-2.5 pl-3 text-right font-label text-label-sm ${diffColor} tabular-nums whitespace-nowrap" data-design-text-token="label-sm">${label}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      document.querySelectorAll('.period-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentPeriod = btn.getAttribute('data-period');
+          document.querySelectorAll('.period-tab').forEach(t => {
+            const active = t.getAttribute('data-period') === currentPeriod;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'period-tab py-1.5 px-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change'
+              : 'period-tab py-1.5 px-3 rounded-sm bg-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change';
+          });
+          renderReport();
+        });
+      });
+
+      document.querySelectorAll('.report-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentMember = btn.getAttribute('data-member');
+          document.querySelectorAll('.report-chip').forEach(c => {
+            const active = c.getAttribute('data-member') === currentMember;
+            c.setAttribute('aria-pressed', String(active));
+            c.className = active
+              ? 'report-chip px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary border border-light-primary font-body text-body-sm whitespace-nowrap'
+              : 'report-chip px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low font-body text-body-sm whitespace-nowrap';
+          });
+          renderReport();
+        });
+      });
+
+      document.getElementById('copy-fam-code-btn').addEventListener('click', (e) => {
+        e.currentTarget.textContent = 'Copied';
+      });
+
+      const capsModal = document.getElementById('caps-modal');
+      document.getElementById('open-caps-modal-btn').addEventListener('click', () => {
+        const caps = window.__klBudgetCaps || { Maya: 2400, Liam: 2200, Arthur: 1000, Chloe: 700 };
+        document.getElementById('cap-maya').value = caps.Maya;
+        document.getElementById('cap-liam').value = caps.Liam;
+        document.getElementById('cap-arthur').value = caps.Arthur;
+        document.getElementById('cap-chloe').value = caps.Chloe;
+        capsModal.hidden = false;
+      });
+      document.getElementById('close-caps-modal-btn').addEventListener('click', () => { capsModal.hidden = true; });
+      document.getElementById('caps-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        window.__klBudgetCaps = {
+          Maya: Math.max(100, parseFloat(document.getElementById('cap-maya').value) || 2400),
+          Liam: Math.max(100, parseFloat(document.getElementById('cap-liam').value) || 2200),
+          Arthur: Math.max(100, parseFloat(document.getElementById('cap-arthur').value) || 1000),
+          Chloe: Math.max(100, parseFloat(document.getElementById('cap-chloe').value) || 700)
+        };
+        capsModal.hidden = true;
+        renderReport();
+      });
+
+      renderReport();
+    })();
+  </script>
+
+
+</body></html>

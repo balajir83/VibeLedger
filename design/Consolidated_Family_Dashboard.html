@@ -1,0 +1,764 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consolidated Family Dashboard — VibeLedger</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="63e3a373f7daf61c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'income': '#0F6B43',
+        'on-income': '#FFFFFF',
+        'income-container': '#D3F4E2',
+        'on-income-container': '#094329',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE8C2',
+        'on-warning-container': '#5C3500',
+        'light-primary': '#0E1A38',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DAE2FF',
+        'light-on-primary-container': '#0E1A38',
+        'light-secondary': '#4C6079',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE1FF',
+        'light-on-secondary-container': '#1D3249',
+        'light-tertiary': '#653D27',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCB',
+        'light-on-tertiary-container': '#311303',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F2FBFD',
+        'light-on-background': '#151D1F',
+        'light-surface': '#F2FBFD',
+        'light-surface-dim': '#D3DCDE',
+        'light-surface-bright': '#F2FBFD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#ECF5F7',
+        'light-surface-container': '#E7EFF1',
+        'light-surface-container-high': '#E1EAEC',
+        'light-surface-container-highest': '#DBE4E6',
+        'light-on-surface': '#151D1F',
+        'light-surface-variant': '#E2E2EB',
+        'light-on-surface-variant': '#45464E',
+        'light-outline': '#76777E',
+        'light-outline-variant': '#C6C6CE',
+        'light-inverse-surface': '#293234',
+        'light-inverse-on-surface': '#E9F2F4',
+        'light-inverse-primary': '#BAC6EC',
+        'dark-primary': '#BAC6EC',
+        'dark-on-primary': '#242F4E',
+        'dark-primary-container': '#051230',
+        'dark-on-primary-container': '#DAE2FF',
+        'dark-secondary': '#B3C8E5',
+        'dark-on-secondary': '#1D3249',
+        'dark-secondary-container': '#364B63',
+        'dark-on-secondary-container': '#D1E4FF',
+        'dark-tertiary': '#F4BA9D',
+        'dark-on-tertiary': '#4B2713',
+        'dark-tertiary-container': '#311303',
+        'dark-on-tertiary-container': '#FFDBCB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0C1516',
+        'dark-on-background': '#DBE4E6',
+        'dark-surface': '#0C1516',
+        'dark-surface-dim': '#0C1516',
+        'dark-surface-bright': '#323B3C',
+        'dark-surface-container-lowest': '#071011',
+        'dark-surface-container-low': '#151D1F',
+        'dark-surface-container': '#192123',
+        'dark-surface-container-high': '#232B2D',
+        'dark-surface-container-highest': '#2E3638',
+        'dark-on-surface': '#DBE4E6',
+        'dark-surface-variant': '#45464E',
+        'dark-on-surface-variant': '#C6C6CE',
+        'dark-outline': '#8F9098',
+        'dark-outline-variant': '#45464E',
+        'dark-inverse-surface': '#DBE4E6',
+        'dark-inverse-on-surface': '#293234',
+        'dark-inverse-primary': '#525E7F',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Recursive:wght@400;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen bg-light-surface text-light-on-surface flex flex-col max-w-md mx-auto border-x border-light-outline-variant">
+
+    <!-- Sticky Header & Month Selector -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-3 flex items-center justify-between gap-gutter-sm">
+      <div class="flex flex-col">
+        <div class="flex items-center gap-gutter-xs">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOE48A7yc_WPHi8pAtV6za6rNB0yznNvr62HsOi_T0X-PszLAxIJt8FVj_QuOps-2XYGRp9NlNdHdbz4NQF28H6DmEhZfBuNcWuWM2mgPvLhxsjRzAuqT1SmjPWZEXYLyKi0YK6Oim0QJqVXvuJGRbXIiv-tcLQKE2CS-TDYBIEjy53RR1YPmUHfgVfU84yBU531TD54smY0sHfPrp1XpCFzrwDd6DW9DEotlnFb9MdgCa6kI4_y-295boD_M" alt="VibeLedger logo" class="w-7 h-7 rounded object-cover shrink-0 border border-light-outline-variant" data-stitch-original-src="980912525700cebd===../../images/vibeledger_logo_mark.jpg">
+          <span class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">VibeLedger</span>
+          <span class="px-2 py-0.5 rounded bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-md border border-light-outline-variant whitespace-nowrap" data-design-text-token="mono-md">FAM-3104</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[14px] text-income" aria-hidden="true">verified_user</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Hayes Household · Security verified</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs" aria-label="Month selector">
+        <button id="prev-month-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Previous month" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+        </button>
+        <span id="current-month-label" class="font-label text-label-lg text-light-on-surface px-1.5 tabular-nums whitespace-nowrap" data-design-text-token="label-lg">Dec 2026</span>
+        <button id="next-month-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Next month" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin py-gutter-md pb-24 flex flex-col gap-section">
+
+      <!-- Scope Switcher & Member Filter Chips -->
+      <section aria-label="Ledger scope" class="flex flex-col gap-gutter-sm">
+        <div class="grid grid-cols-2 p-1 rounded bg-light-surface-container-low border border-light-outline-variant gap-1" role="tablist" aria-label="View scope">
+          <button id="scope-family-btn" type="button" role="tab" aria-selected="true" class="py-2 px-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Consolidated</span>
+          </button>
+          <button id="scope-personal-btn" type="button" role="tab" aria-selected="false" class="py-2 px-3 rounded-sm bg-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">My view (Maya)</span>
+          </button>
+        </div>
+
+        <div id="member-filter-row" class="flex items-center gap-gutter-sm overflow-x-auto py-0.5" aria-label="Filter by family member">
+          <button data-member-filter="all" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="member-chip shrink-0 inline-flex items-center px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary border border-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">All ages (4)</span>
+          </button>
+          <button data-member-filter="Maya" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="member-chip shrink-0 inline-flex items-center px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Maya (Adult)</span>
+          </button>
+          <button data-member-filter="Chloe" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="member-chip shrink-0 inline-flex items-center px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Chloe (Gen Z)</span>
+          </button>
+          <button data-member-filter="Arthur" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="member-chip shrink-0 inline-flex items-center px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Arthur (Senior)</span>
+          </button>
+          <button data-member-filter="Liam" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="member-chip shrink-0 inline-flex items-center px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Liam (Adult)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3-Metric Monthly Pulse -->
+      <section aria-label="Monthly summary" class="flex flex-col gap-gutter-sm">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="w-full p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h1 id="summary-title" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Family net balance</h1>
+            <span id="summary-savings-rate" class="px-2 py-0.5 rounded bg-income-container text-on-income-container font-body text-body-sm font-semibold tabular-nums" data-design-text-token="body-sm">41% saved</span>
+          </header>
+
+          <div>
+            <p id="net-balance-amount" class="font-display text-display-lg-mobile text-light-on-surface tabular-nums" data-design-text-token="display-lg-mobile">$3,480.50</p>
+            <p id="net-balance-subtitle" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Combined across 3 family logins</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+            <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px] text-income" aria-hidden="true">arrow_downward</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Monthly income</span>
+              </div>
+              <span id="total-income-amount" class="font-headline text-headline-md text-income tabular-nums" data-design-text-token="headline-md">+$8,450.00</span>
+            </div>
+
+            <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px] text-light-error" aria-hidden="true">arrow_upward</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Monthly expenses</span>
+              </div>
+              <span id="total-expense-amount" class="font-headline text-headline-md text-light-error tabular-nums" data-design-text-token="headline-md">-$4,969.50</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Monthly Comparison (Oct–Dec 2026) -->
+      <section aria-label="Monthly comparison" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Monthly comparison</h2>
+          <span class="px-2 py-0.5 rounded bg-income-container text-on-income-container font-label text-label-sm tabular-nums whitespace-nowrap" data-design-text-token="label-sm">+27.0% net vs Nov</span>
+        </div>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="w-full p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-0.5">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Income MoM</span>
+              <span class="font-label text-label-lg text-income tabular-nums" data-design-text-token="label-lg">+6.7%</span>
+            </div>
+            <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-0.5">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Expenses MoM</span>
+              <span class="font-label text-label-lg text-income tabular-nums" data-design-text-token="label-lg">-4.1%</span>
+            </div>
+            <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-0.5">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Net saved</span>
+              <span class="font-label text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">+$740.50</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Dec 2026 (Current)</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">+$8,450 / -$4,970</span>
+              </div>
+              <div class="grid grid-cols-1 gap-1">
+                <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full bg-income rounded-full" style="width: 100%"></div>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full bg-light-error rounded-full" style="width: 59%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Nov 2026</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">+$7,920 / -$5,180</span>
+              </div>
+              <div class="grid grid-cols-1 gap-1">
+                <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full bg-income rounded-full" style="width: 94%"></div>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full bg-light-error rounded-full" style="width: 61%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Oct 2026</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">+$7,640 / -$5,310</span>
+              </div>
+              <div class="grid grid-cols-1 gap-1">
+                <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full bg-income rounded-full" style="width: 90%"></div>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full bg-light-error rounded-full" style="width: 63%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- User-Wise Income & Expenses Comparison -->
+      <section aria-label="User-wise comparison" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">User-wise comparison</h2>
+          <span class="font-body text-body-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="body-sm">4 members</span>
+        </div>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="w-full p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm divide-y divide-light-outline-variant">
+          <div class="pb-2 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Maya Hayes (Adult)</span>
+              <span class="font-label text-label-sm text-income tabular-nums" data-design-text-token="label-sm">Net +$1,620.00</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-sm text-income tabular-nums" data-design-text-token="body-sm">In +$4,120</span>
+              <span class="font-body text-body-sm text-light-error tabular-nums" data-design-text-token="body-sm">Out -$2,500</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden flex">
+              <div class="h-full bg-income" style="width: 62%"></div>
+              <div class="h-full bg-light-error" style="width: 38%"></div>
+            </div>
+          </div>
+
+          <div class="pt-2.5 pb-2 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Liam Hayes (Adult)</span>
+              <span class="font-label text-label-sm text-income tabular-nums" data-design-text-token="label-sm">Net +$1,740.00</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-sm text-income tabular-nums" data-design-text-token="body-sm">In +$3,580</span>
+              <span class="font-body text-body-sm text-light-error tabular-nums" data-design-text-token="body-sm">Out -$1,840</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden flex">
+              <div class="h-full bg-income" style="width: 66%"></div>
+              <div class="h-full bg-light-error" style="width: 34%"></div>
+            </div>
+          </div>
+
+          <div class="pt-2.5 pb-2 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Arthur Hayes (Senior)</span>
+              <span class="font-label text-label-sm text-income tabular-nums" data-design-text-token="label-sm">Net +$1,110.00</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-sm text-income tabular-nums" data-design-text-token="body-sm">In +$1,850</span>
+              <span class="font-body text-body-sm text-light-error tabular-nums" data-design-text-token="body-sm">Out -$740</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden flex">
+              <div class="h-full bg-income" style="width: 71%"></div>
+              <div class="h-full bg-light-error" style="width: 29%"></div>
+            </div>
+          </div>
+
+          <div class="pt-2.5 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Chloe Hayes (Gen Z)</span>
+              <span class="font-label text-label-sm text-income tabular-nums" data-design-text-token="label-sm">Net +$120.50</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-sm text-income tabular-nums" data-design-text-token="body-sm">In +$750</span>
+              <span class="font-body text-body-sm text-light-error tabular-nums" data-design-text-token="body-sm">Out -$629.50</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden flex">
+              <div class="h-full bg-income" style="width: 54%"></div>
+              <div class="h-full bg-light-error" style="width: 46%"></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Category Breakdown with Progress Bars -->
+      <section aria-label="Monthly categories" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Categories</h2>
+          <button id="clear-category-btn" type="button" hidden class="font-label text-label-lg text-light-secondary hover:text-light-primary">
+            <span data-design-text-token="label-lg">Show all</span>
+          </button>
+        </div>
+
+        <div id="category-list" class="grid grid-cols-1 gap-gutter-sm">
+          <!-- Category rows rendered by script for interactive filtering -->
+        </div>
+      </section>
+
+      <!-- Daily Income & Expenses Feed -->
+      <section aria-label="Daily entries" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Daily entries</h2>
+            <span id="entries-count-label" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">5 recent entries</span>
+          </div>
+          <button id="open-log-modal-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-light-primary text-light-on-primary border border-light-primary hover:bg-light-secondary hover:border-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Log entry</span>
+          </button>
+        </div>
+
+        <ul id="daily-entries-list" data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant divide-y divide-light-outline-variant">
+          <!-- Daily rows rendered by script -->
+        </ul>
+      </section>
+    </main>
+
+    <!-- Quick-Add Daily Entry Modal -->
+    <div id="log-entry-modal" hidden class="fixed inset-0 z-30 bg-light-inverse-surface/60 flex items-end justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="log-modal-title">
+      <div class="w-full max-w-md rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="log-modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Log daily entry</h2>
+          <button id="close-log-modal-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close modal" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <form id="log-entry-form" class="flex flex-col gap-gutter-sm">
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex items-center justify-center gap-1.5 p-2 rounded-sm border border-light-outline-variant bg-light-surface-container-low cursor-pointer">
+              <input type="radio" name="entryType" value="expense" checked class="text-light-primary focus:ring-light-primary">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Expense</span>
+            </label>
+            <label class="flex items-center justify-center gap-1.5 p-2 rounded-sm border border-light-outline-variant bg-light-surface-container-low cursor-pointer">
+              <input type="radio" name="entryType" value="income" class="text-light-primary focus:ring-light-primary">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Income</span>
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-body-sm font-semibold text-light-on-surface" data-design-text-token="body-sm">Description</span>
+            <input id="entry-title-input" type="text" required placeholder="e.g. Neighborhood Market" class="w-full px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          </label>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-body-sm font-semibold text-light-on-surface" data-design-text-token="body-sm">Amount ($)</span>
+              <input id="entry-amount-input" type="number" step="0.01" min="0.01" required placeholder="45.00" class="w-full px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-light-primary">
+            </label>
+
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-body-sm font-semibold text-light-on-surface" data-design-text-token="body-sm">Category</span>
+              <select id="entry-category-input" class="w-full px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                <option value="Groceries">Groceries</option>
+                <option value="Housing">Housing</option>
+                <option value="Utilities">Utilities</option>
+                <option value="Dining">Dining</option>
+                <option value="Transport">Transport</option>
+                <option value="Salary">Salary</option>
+              </select>
+            </label>
+          </div>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-2 w-full inline-flex items-center justify-center px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary border border-light-primary hover:bg-light-secondary hover:border-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Save daily entry</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom App Shell Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-20 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <ul class="grid grid-cols-4">
+        <li>
+          <a href="#dashboard" aria-current="page" class="flex flex-col items-center justify-center py-2.5 gap-0.5 text-light-primary border-t-2 border-light-primary">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+            <span class="font-body text-body-sm font-semibold" data-design-text-token="body-sm">Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="#daily" class="flex flex-col items-center justify-center py-2.5 gap-0.5 text-light-on-surface-variant hover:text-light-on-surface border-t-2 border-transparent">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">receipt_long</span>
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Daily log</span>
+          </a>
+        </li>
+        <li>
+          <a href="#family" class="flex flex-col items-center justify-center py-2.5 gap-0.5 text-light-on-surface-variant hover:text-light-on-surface border-t-2 border-transparent">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">group</span>
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Family</span>
+          </a>
+        </li>
+        <li>
+          <a href="#account" class="flex flex-col items-center justify-center py-2.5 gap-0.5 text-light-on-surface-variant hover:text-light-on-surface border-t-2 border-transparent">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">verified_user</span>
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Account</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const MONTHS = ['Nov 2026', 'Dec 2026', 'Jan 2027'];
+      let monthIndex = 1;
+      let currentScope = 'family'; // 'family' | 'personal'
+      let selectedMember = 'all';
+      let selectedCategory = null;
+
+      const entries = [
+        { id: 1, title: 'Trader Joe\'s Market', category: 'Groceries', member: 'Maya', time: 'Today, 9:40 AM', amount: -84.20, icon: 'shopping_bag' },
+        { id: 2, title: 'Harbor Design Retainer', category: 'Salary', member: 'Maya', time: 'Today, 8:15 AM', amount: 3200.00, icon: 'payments' },
+        { id: 3, title: 'Streaming & Cloud Split', category: 'Utilities', member: 'Chloe', time: 'Yesterday, 7:45 PM', amount: -24.50, icon: 'bolt' },
+        { id: 4, title: 'Pharmacy & Wellness', category: 'Healthcare', member: 'Arthur', time: 'Yesterday, 3:20 PM', amount: -58.00, icon: 'medical_services' },
+        { id: 5, title: 'City Water & Electric', category: 'Utilities', member: 'Liam', time: 'Dec 12, 6:10 PM', amount: -142.80, icon: 'bolt' }
+      ];
+
+      const categories = [
+        { name: 'Housing', spent: 2250, budget: 2250, icon: 'home' },
+        { name: 'Groceries', spent: 642, budget: 800, icon: 'shopping_bag' },
+        { name: 'Utilities', spent: 215, budget: 250, icon: 'bolt' },
+        { name: 'Dining', spent: 318, budget: 400, icon: 'restaurant' },
+        { name: 'Transport', spent: 184, budget: 250, icon: 'directions_transit' }
+      ];
+
+      const scopeFamilyBtn = document.getElementById('scope-family-btn');
+      const scopePersonalBtn = document.getElementById('scope-personal-btn');
+      const memberFilterRow = document.getElementById('member-filter-row');
+      const summaryTitle = document.getElementById('summary-title');
+      const netBalanceAmount = document.getElementById('net-balance-amount');
+      const netBalanceSubtitle = document.getElementById('net-balance-subtitle');
+      const summarySavingsRate = document.getElementById('summary-savings-rate');
+      const totalIncomeAmount = document.getElementById('total-income-amount');
+      const totalExpenseAmount = document.getElementById('total-expense-amount');
+      const categoryListEl = document.getElementById('category-list');
+      const dailyEntriesListEl = document.getElementById('daily-entries-list');
+      const entriesCountLabel = document.getElementById('entries-count-label');
+      const clearCategoryBtn = document.getElementById('clear-category-btn');
+      const currentMonthLabel = document.getElementById('current-month-label');
+      const logModal = document.getElementById('log-entry-modal');
+
+      function formatCurrency(val) {
+        return '$' + Math.abs(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function renderSummary() {
+        const isFamily = currentScope === 'family';
+        const baseIncome = isFamily ? 8450 : 4120;
+        const baseExpense = isFamily ? 4969.50 : 2500.00;
+        const addedIncome = entries.slice(5).filter(e => e.amount > 0 && (isFamily || e.member === 'Maya')).reduce((s, e) => s + e.amount, 0);
+        const addedExpense = entries.slice(5).filter(e => e.amount < 0 && (isFamily || e.member === 'Maya')).reduce((s, e) => s + Math.abs(e.amount), 0);
+
+        const income = baseIncome + addedIncome;
+        const expense = baseExpense + addedExpense;
+        const net = income - expense;
+        const rate = income > 0 ? Math.round((net / income) * 100) : 0;
+
+        summaryTitle.textContent = isFamily ? 'Family net balance' : 'My net balance';
+        netBalanceAmount.textContent = formatCurrency(net);
+        netBalanceSubtitle.textContent = isFamily ? 'Combined across 3 family logins' : 'Maya Hayes · Personal login';
+        summarySavingsRate.textContent = rate + '% saved';
+        totalIncomeAmount.textContent = '+' + formatCurrency(income);
+        totalExpenseAmount.textContent = '-' + formatCurrency(expense);
+      }
+
+      function renderCategories() {
+        const factor = currentScope === 'family' ? 1 : 0.48;
+        clearCategoryBtn.hidden = !selectedCategory;
+        categoryListEl.innerHTML = categories.map(cat => {
+          const spent = Math.round(cat.spent * factor);
+          const budget = Math.round(cat.budget * factor);
+          const pct = Math.min(100, Math.round((spent / budget) * 100));
+          const isSelected = selectedCategory === cat.name;
+          const borderClass = isSelected ? 'border-light-primary bg-light-surface-container-low' : 'border-light-outline-variant bg-light-surface-container-lowest';
+          const barColor = pct >= 95 ? 'bg-light-error' : 'bg-light-primary';
+
+          return `
+            <button
+              type="button"
+              data-cat-name="${cat.name}"
+              class="category-card w-full text-left p-gutter-sm rounded border ${borderClass} hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change flex flex-col gap-1.5"
+            >
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">${cat.icon}</span>
+                  <span class="font-body text-body-md font-semibold text-light-on-surface" data-design-text-token="body-md">${cat.name}</span>
+                </div>
+                <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">$${spent.toLocaleString()} / $${budget.toLocaleString()}</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-full ${barColor} rounded-full" style="width: ${pct}%"></div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        categoryListEl.querySelectorAll('.category-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const name = btn.getAttribute('data-cat-name');
+            selectedCategory = selectedCategory === name ? null : name;
+            renderCategories();
+            renderEntries();
+          });
+        });
+      }
+
+      function renderEntries() {
+        const filtered = entries.filter(item => {
+          if (currentScope === 'personal' && item.member !== 'Maya') return false;
+          if (currentScope === 'family' && selectedMember !== 'all' && item.member !== selectedMember) return false;
+          if (selectedCategory && item.category !== selectedCategory) return false;
+          return true;
+        });
+
+        entriesCountLabel.textContent = filtered.length + (filtered.length === 1 ? ' entry shown' : ' entries shown');
+
+        if (filtered.length === 0) {
+          dailyEntriesListEl.innerHTML = `
+            <li class="px-gutter-md py-6 text-center">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">No entries match this filter yet.</span>
+            </li>
+          `;
+          return;
+        }
+
+        dailyEntriesListEl.innerHTML = filtered.map(item => {
+          const isIncome = item.amount > 0;
+          const amountClass = isIncome ? 'text-income' : 'text-light-error';
+          const signedAmount = (isIncome ? '+' : '-') + formatCurrency(item.amount);
+          return `
+            <li class="px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div class="w-9 h-9 shrink-0 rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-secondary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">${item.icon}</span>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-body text-body-md font-semibold text-light-on-surface truncate" data-design-text-token="body-md">${item.title}</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">${item.category} · ${item.member} · ${item.time}</span>
+                </div>
+              </div>
+              <span class="shrink-0 font-body text-body-md font-semibold ${amountClass} tabular-nums" data-design-text-token="body-md">${signedAmount}</span>
+            </li>
+          `;
+        }).join('');
+      }
+
+      function updateScope(scope) {
+        currentScope = scope;
+        const isFamily = scope === 'family';
+        scopeFamilyBtn.setAttribute('aria-selected', String(isFamily));
+        scopePersonalBtn.setAttribute('aria-selected', String(!isFamily));
+
+        scopeFamilyBtn.className = isFamily
+          ? 'py-2 px-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change'
+          : 'py-2 px-3 rounded-sm bg-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change';
+
+        scopePersonalBtn.className = !isFamily
+          ? 'py-2 px-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change'
+          : 'py-2 px-3 rounded-sm bg-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change';
+
+        memberFilterRow.hidden = !isFamily;
+        renderSummary();
+        renderCategories();
+        renderEntries();
+      }
+
+      scopeFamilyBtn.addEventListener('click', () => updateScope('family'));
+      scopePersonalBtn.addEventListener('click', () => updateScope('personal'));
+
+      document.querySelectorAll('.member-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          selectedMember = chip.getAttribute('data-member-filter');
+          document.querySelectorAll('.member-chip').forEach(c => {
+            const active = c.getAttribute('data-member-filter') === selectedMember;
+            c.setAttribute('aria-pressed', String(active));
+            c.className = active
+              ? 'member-chip shrink-0 inline-flex items-center px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary border border-light-primary transition-colors duration-state-change ease-state-change'
+              : 'member-chip shrink-0 inline-flex items-center px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change';
+          });
+          renderEntries();
+        });
+      });
+
+      clearCategoryBtn.addEventListener('click', () => {
+        selectedCategory = null;
+        renderCategories();
+        renderEntries();
+      });
+
+      document.getElementById('prev-month-btn').addEventListener('click', () => {
+        monthIndex = (monthIndex - 1 + MONTHS.length) % MONTHS.length;
+        currentMonthLabel.textContent = MONTHS[monthIndex];
+      });
+
+      document.getElementById('next-month-btn').addEventListener('click', () => {
+        monthIndex = (monthIndex + 1) % MONTHS.length;
+        currentMonthLabel.textContent = MONTHS[monthIndex];
+      });
+
+      document.getElementById('open-log-modal-btn').addEventListener('click', () => {
+        logModal.hidden = false;
+      });
+
+      document.getElementById('close-log-modal-btn').addEventListener('click', () => {
+        logModal.hidden = true;
+      });
+
+      document.getElementById('log-entry-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const type = document.querySelector('input[name="entryType"]:checked').value;
+        const title = document.getElementById('entry-title-input').value.trim();
+        const rawAmount = parseFloat(document.getElementById('entry-amount-input').value);
+        const category = document.getElementById('entry-category-input').value;
+        if (!title || isNaN(rawAmount)) return;
+
+        const iconMap = {
+          Groceries: 'shopping_bag',
+          Housing: 'home',
+          Utilities: 'bolt',
+          Dining: 'restaurant',
+          Transport: 'directions_transit',
+          Salary: 'payments'
+        };
+
+        entries.unshift({
+          id: Date.now(),
+          title,
+          category,
+          member: 'Maya',
+          time: 'Just now',
+          amount: type === 'income' ? Math.abs(rawAmount) : -Math.abs(rawAmount),
+          icon: iconMap[category] || 'receipt'
+        });
+
+        e.target.reset();
+        logModal.hidden = true;
+        renderSummary();
+        renderEntries();
+      });
+
+      renderSummary();
+      renderCategories();
+      renderEntries();
+    })();
+  </script>
+
+
+</body></html>
